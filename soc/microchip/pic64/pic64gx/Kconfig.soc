@@ -45,3 +45,10 @@ config PIC64GX_RELOCATE_RESOURCE_TABLE
 	help
 	  Copy resource table into a specific memory selected with the chosen node
 	  zephyr,rsctable-mem
+
+config PIC64GX_RESOURCE_TABLE_USE_CHOSEN
+	bool "Use zephyr,rsctable-mem as location for resource table"
+	depends on (OPENAMP_RSC_TABLE || PIC64GX_RSC_TABLE) && DT_HAS_CHOSEN_Z_RSCTABLE_MEM_ENABLED
+	help
+	  PLace resource table into a specific memory selected with the chosen node
+	  zephyr,rsctable-mem (not loaded from ROM)
